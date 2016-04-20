@@ -37,7 +37,7 @@ assertNotNull(person); // 这个对象不能为null
 
 针对这个函数，我们首先看到，调用了<code>person.getName()</code>，但是并没有测试person到底是不是null。根据这个我们可以构造bad case。然后这个函数的作用是返回person的那么属性，那么我们需要构造一个good case，是说，假如我传入了一个name叫"lixi"的person对象进去，输入的String一定要等于"lixi"，所以我们会编写2个TestCase
 
-1. good case 
+ 1. good case 
 
 ```java
 
@@ -50,7 +50,7 @@ assertNotNull(person); // 这个对象不能为null
    }
 ```
 
-2. bad case
+ 2. bad case
 
 ```java
 
