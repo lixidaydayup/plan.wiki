@@ -30,3 +30,10 @@ http是一种用来显示网页，提交网页内容的协议。包括：你刚�
 以上，就是get请求，那么post请求是什么呢？刚刚你点击登录的时候可以看到，浏览器的地址栏里面是显示了一个完整的路径，比如 Http://localhost:8080/TestServlet?username=lixi&password=test你看，你是往服务器提交东西的，但是你提交的密码也显示在地址栏里面了，这样岂不是不太好？这就需要post请求了，post请求是一种专门用来浏览器向web服务器提交一些信息的时候使用的，你把login.html里面的form type从"get"改成"post" 然后把 TestServlet里面 doGet的方法里面的内容复制到 doPost方法 重新启动一下tomcat就可以看到效果了。
 
 so，get请求适用于获取服务器资源，post适用于提交内容到服务器，get请求在地址栏里面看到链接的详细内容，post是看不到的。另外就是get请求的大小是有限制的，浏览器一次不能发送超过2MB的内容到服务器端。但是post却没有这个显示，我们可以上传一个很大的文件到qq邮箱里面记得吗，这就是post的功劳。
+
+
+### 你刚刚发生了什么？
+
+刚刚，首先你访问了<code>http://localhost:8080/工程名/login.html</code>，其实当你按下回车键的时候，浏览器就是用了http的get请求去请求服务器的login.html这个资源啦，于是tomcat发现你在请求一个叫做login.html的文件，它就很聪明地发现了自己的webContent这个目录（有的时候也可以是webRoot这个目录）下面正好有一个叫login.html的文件，于是它就把这个文件的内容输出给了浏览器，浏览器解析成了你看到的一个登录form. 
+
+然后你点击提交按钮，这个时候又发生了第二个http请求，tomcat发现/TestServlet 这个，没有这样的文件，但是恰好有个servlet是对应的这个url，那么就把你发的数据，交给了这个servlet，然后把servlet输出的response的内容，发送到浏览器上，你就看到了“success"或者是"fail"
