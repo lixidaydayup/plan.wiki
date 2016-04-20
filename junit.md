@@ -48,12 +48,16 @@ assertNotNull(person); // 这个对象不能为null
       String yourName = getName(p);
       assertEquals(yourName, "lixi");
    }
+```
 
+2. bad case
+
+```java
 
    @Test
    public void testBadCase() {
       Person p = null;
-      assertNotNull(getName(p));
+      assertNotNull(getName(p)); // 这里就会报错,因为我们的程序没有判断是否是null
    }
 ```
 
