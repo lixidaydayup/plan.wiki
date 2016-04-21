@@ -1,6 +1,6 @@
 
 # <div style='font-size:1.3em'>李茜</div>
-<div style="clear:both"></div>
+<div style="clear:both;width:100%;height:0;border:none"></div>
 <br/>
 <hr />
 
